@@ -2,11 +2,9 @@
 <html lang="en">
 <head>
     {% load static %}
-    <link rel="stylesheet" href="https://bootstrapcdn.com">
-    <script src="https://googleapis.com"></script>
-    <script src="https://cloudflare.com"></script>
-    <script src="https://bootstrapcdn.com"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <meta charset="UTF-8">
+    <title>Online Courses</title>
 </head>
 <body>
     <nav class="navbar navbar-light bg-light">
@@ -61,28 +59,3 @@
     </div>
 </body>
 </html>
-{% if user.is_authenticated %}
-<div class="container-fluid">
-    <button class="btn btn-primary btn-block" data-toggle="collapse" data-target="#exam">Start Exam</button>
-    <div id="exam" class="collapse">
-        <form id="questionform" action="{% url 'onlinecourse:submit' course.id %}" method="POST">
-            {% for question in course.question_set.all %}
-            <div class="card mt-1">
-                <div class="card-header"><h5>{{ question.content }}</h5></div>
-                {% csrf_token %}
-                <div class="form-group">
-                    {% for choice in question.choice_set.all %}
-                    <div class="form-check">
-                        <label class="form-check-label">
-                            <input type="checkbox" name="choice_{{choice.id}}" class="form-check-input" id="{{choice.id}}" value="{{choice.id}}">{{ choice.content }}
-                        </label>
-                    </div>
-                    {% endfor %}
-                </div>
-            </div>
-            {% endfor %}
-            <input class="btn btn-success btn-block" type="submit" value="Submit">
-        </form>
-    </div>
-</div>
-{% endif %}
