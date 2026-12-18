@@ -37,7 +37,7 @@
         </div>
         {% if user.is_authenticated %}
         <br>
-        <button class="btn btn-primary btn-block" data-toggle="collapse" data-target="#exam">Start Exam</button>
+        <button class="btn btn-primary btn-block" onclick="document.getElementById('exam').classList.toggle('collapse')">Start Exam</button>
         <div id="exam" class="collapse">
             <form id="questionform" action="{% url 'onlinecourse:submit' course.id %}" method="POST">
                 {% for question in course.question_set.all %}
